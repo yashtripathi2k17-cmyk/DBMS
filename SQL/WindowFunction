@@ -1,0 +1,125 @@
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------\
+1- OVER() ⭐⭐⭐⭐⭐
+What is OVER()?
+
+OVER() converts a normal aggregate function into a window function.
+It performs calculations without reducing the number of rows.
+
+Easy Definition
+OVER() calculates a value and shows it on every row instead of combining rows into one.
+
+
+*****With OVER():
+SELECT emp_name,
+       salary,
+       AVG(salary) OVER() AS company_avg
+FROM Employee;
+
+Output
+
+Name	Salary	Company Avg
+Amit	60000	65000
+Neha	80000	65000
+Rahul	50000	65000
+Priya	70000	65000
+
+Every row is kept.
+
+********Syntax:
+
+Aggregate_Function(column)
+OVER()
+
+******Why do we use OVER()?
+
+Without OVER(), aggregate functions return one row.
+With OVER(), aggregate functions return a value for every row.
+
+********🎯 Interview Tip (Important)
+
+A common interview question is:
+
+"What is the difference between GROUP BY and OVER()?"
+
+A concise answer:
+
+GROUP BY	OVER()
+Groups rows and returns one row per group	Keeps all rows and adds calculated values
+Used for summaries	Used for row-level analysis with summary information
+Reduces the number of rows	Does not reduce the number of rows
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2-----⭐ What is PARTITION BY?
+Simple Definition
+PARTITION BY divides the data into groups (called partitions/windows). The window function is then applied separately to each group, while keeping all rows.
+
+Think of it as:
+PARTITION BY = Divide into groups
+
+Interview Question
+Show every employee with their department average salary.
+
+Expected Output
+
+Name	Dept	Salary	Dept Avg
+Amit	IT	60000	70000
+Neha	IT	80000	70000
+Rohit	IT	70000	70000
+Rahul	HR	50000	60000
+Priya	HR	70000	60000
+Karan	Finance	90000	90000
+
+Notice:
+
+IT employees get IT average.
+HR employees get HR average.
+Finance employee gets Finance average.
+
+*******Employee Table
+        │
+        ▼
+PARTITION BY department
+        │
+        ▼
+┌──────────────┐
+│ IT           │
+│ Amit         │
+│ Neha         │
+│ Rohit        │
+└──────────────┘
+
+┌──────────────┐
+│ HR           │
+│ Rahul        │
+│ Priya        │
+└──────────────┘
+
+┌──────────────┐
+│ Finance      │
+│ Karan        │
+└──────────────┘
+        │
+        ▼
+Calculate AVG separately
+        │
+        ▼
+Attach result to each row
+⭐ Interview Answer
+
+If the interviewer asks:
+
+What is PARTITION BY?
+
+You can answer:
+
+PARTITION BY divides the result set into logical groups (called partitions or windows). A window function is then applied 
+independently to each group, while keeping all original rows in the output. Unlike GROUP BY, it does not collapse rows.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3-----
