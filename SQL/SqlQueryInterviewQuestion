@@ -1,1 +1,12 @@
-
+1---Find the Duplicate Records in table
+ANS-  select c1,c2,count(*)
+      from employee
+      group by c1,c2
+      having count(*)>1
+2---Find the employees without department
+ANS-  (LEFTJOIN) select e.emp_name
+                 from employee e
+                 Left JOIN department d
+                 on e.department_id=d.department_id
+                 where d.department_id==NULL
+3----
